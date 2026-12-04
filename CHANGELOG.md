@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.2](https://github.com/developmentseed/eoapi-devseed/compare/0.5.1...0.5.2) (2026-12-04)
+
+
+### Fixed
+
+* **ingest:** install pypgstac from uv.lock instead of a hardcoded pin. ([cf5da9c](https://github.com/developmentseed/eoapi-devseed/commit/cf5da9c877e67bbac7a80457770d817e34faf405))
+
+
+### Other
+
+* pass secrets to the reusable deploy workflow. ([ad42fca](https://github.com/developmentseed/eoapi-devseed/commit/ad42fcaae9bf66af60f20754f47db88821482d3f))
+
 ## [0.5.1](https://github.com/developmentseed/eoapi-devseed/compare/0.5.0...0.5.1) (2026-12-04)
 
 
