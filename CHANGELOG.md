@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.1](https://github.com/developmentseed/eoapi-devseed/compare/0.5.0...0.5.1) (2026-12-04)
+
+
+### Fixed
+
+* stop downloading cacert.org certificates during image build ([#120](https://github.com/developmentseed/eoapi-devseed/issues/120)) ([12bab10](https://github.com/developmentseed/eoapi-devseed/commit/12bab100f6c14d5ce16c9d317c5a17d8cb0d8162))
+
+
+### Maintenance
+
+* **deps-dev:** bump the python group across 1 directory with 9 updates ([#119](https://github.com/developmentseed/eoapi-devseed/issues/119)) ([fa98ef8](https://github.com/developmentseed/eoapi-devseed/commit/fa98ef8a883a5be2f65734ee17d01941c58bcc52))
+* **deps:** bump aws-cdk from 2.1139.0 to 2.1149.0 ([#116](https://github.com/developmentseed/eoapi-devseed/issues/116)) ([dc2df19](https://github.com/developmentseed/eoapi-devseed/commit/dc2df1941c4c49e9556770cb6f90c850ebdc8581))
+* **deps:** bump developmentseed/stac-auth-proxy from v1.2.0 to v1.4.0 ([#117](https://github.com/developmentseed/eoapi-devseed/issues/117)) ([030232a](https://github.com/developmentseed/eoapi-devseed/commit/030232aba6316d6d6fd2f9c035cd7240e3c82936))
+* **deps:** bump developmentseed/stac-manager from 1.0.3 to 1.0.4 ([#113](https://github.com/developmentseed/eoapi-devseed/issues/113)) ([fa71a0d](https://github.com/developmentseed/eoapi-devseed/commit/fa71a0ddde4f6445168176354a73bd4d1002b46c))
+* **deps:** bump stac-utils/pgstac from v0.9.11 to v0.10.2 ([#115](https://github.com/developmentseed/eoapi-devseed/issues/115)) ([d5aebc9](https://github.com/developmentseed/eoapi-devseed/commit/d5aebc992674314c1ff0047c35c03b2b12a40136))
+* **deps:** bump the github-actions group across 1 directory with 6 updates ([#103](https://github.com/developmentseed/eoapi-devseed/issues/103)) ([9337684](https://github.com/developmentseed/eoapi-devseed/commit/933768416c7c3eb4d8e2fc82849fe516a3432952))
+* **deps:** bump the github-actions group across 1 directory with 8 updates ([#108](https://github.com/developmentseed/eoapi-devseed/issues/108)) ([32a2e83](https://github.com/developmentseed/eoapi-devseed/commit/32a2e83575eb6856d24bbb1e5b1fc1d19bdd5f5d))
+* **deps:** bump the stac group across 1 directory with 5 updates ([#118](https://github.com/developmentseed/eoapi-devseed/issues/118)) ([83f2cb5](https://github.com/developmentseed/eoapi-devseed/commit/83f2cb5cee8e96d055770efd1d30f2c9d023b9da))
+
+
+### Other
+
+* drop setup-postgis action, run psql in the database container ([#122](https://github.com/developmentseed/eoapi-devseed/issues/122)) ([26278a9](https://github.com/developmentseed/eoapi-devseed/commit/26278a97c968e62328d9793a7aae9e6cd2e3f158))
+
 ## [0.5.0](https://github.com/developmentseed/eoapi-devseed/compare/0.4.0...0.5.0) (2026-09-07)
 
 
