@@ -6,9 +6,9 @@ from urllib.parse import urlencode
 import attr
 from fastapi import APIRouter, FastAPI, HTTPException, Path, Query
 from fastapi.responses import RedirectResponse
+from stac_fastapi import extensions as stac_extensions
 from stac_fastapi.api.models import CollectionUri
 from stac_fastapi.api.routes import create_async_endpoint
-from stac_fastapi.extensions import core
 from stac_fastapi.types.extension import ApiExtension
 from stac_fastapi.types.search import APIRequest
 from stac_pydantic.shared import MimeTypes
@@ -194,7 +194,7 @@ class CollectionFilterGetRequestModel(CollectionUri, HTMLorSchemaGetRequest):
 
 
 @attr.s
-class SearchFilterExtension(core.SearchFilterExtension):
+class SearchFilterExtension(stac_extensions.SearchFilterExtension):
     """Item Search Filter Extension."""
 
     def register(self, app: FastAPI) -> None:
@@ -228,7 +228,7 @@ class SearchFilterExtension(core.SearchFilterExtension):
 
 
 @attr.s
-class ItemCollectionFilterExtension(core.ItemCollectionFilterExtension):
+class ItemCollectionFilterExtension(stac_extensions.ItemCollectionFilterExtension):
     """Item Collection Filter Extension."""
 
     def register(self, app: FastAPI) -> None:
