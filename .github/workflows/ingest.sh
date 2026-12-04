@@ -24,18 +24,16 @@ PGPORT="${PGPORT:-5432}"
 PGDATABASE="${PGDATABASE:-postgis}"
 DSN="${PGDSN:-postgresql://${PGUSER}:${PGPASSWORD}@${PGHOST}:${PGPORT}/${PGDATABASE}}"
 
+# pypgstac comes from the "ingest" dependency group in uv.lock, so its version
+# is pinned in one place (pyproject.toml) and matches the pgstac database image.
+PROJECT_DIR="${EOAPI_PROJECT_DIR:-$(cd "${SCRIPT_DIR}/../.." && pwd)}"
+
 run_pypgstac() {
-  if [ -f pyproject.toml ] && command -v uv >/dev/null 2>&1; then
-    uv run pypgstac "$@"
-  elif command -v pypgstac >/dev/null 2>&1; then
-    pypgstac "$@"
-  elif command -v uv >/dev/null 2>&1; then
-    uv pip install --system 'pypgstac[psycopg]==0.9.9'
-    pypgstac "$@"
-  else
-    pip install --quiet 'pypgstac[psycopg]==0.9.9'
-    pypgstac "$@"
+  if ! command -v uv >/dev/null 2>&1; then
+    echo "uv is required to run pypgstac (https://docs.astral.sh/uv/)" >&2
+    exit 1
   fi
+  uv run --project "$PROJECT_DIR" --frozen --only-group ingest pypgstac "$@"
 }
 
 wipe_pgdata() {

@@ -292,8 +292,13 @@ services:
       PGHOST: database
       PGPORT: 5432
       PGDATABASE: postgis
+      # Resolve pypgstac from the repository's uv.lock (mounted read-only below).
+      EOAPI_PROJECT_DIR: /project
+      UV_PROJECT_ENVIRONMENT: /tmp/ingest-venv
     volumes:
       - ./.github/workflows:/workflows:ro
+      - ./pyproject.toml:/project/pyproject.toml:ro
+      - ./uv.lock:/project/uv.lock:ro
     entrypoint: ["/bin/bash", "/workflows/ingest.sh"]
     restart: "no"
 

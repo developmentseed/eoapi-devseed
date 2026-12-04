@@ -18,9 +18,13 @@ deploy = [
 dev = [
     "httpx>=0.28.1",
     "pre-commit>=4.1.0",
-    "psycopg[pool]>=3.2.4",
-    "pypgstac==0.10.2",
     "pytest>=8.3.4",
+    { include-group = "ingest" },
+]
+# Used by .github/workflows/ingest.sh; keep pypgstac in step with the pgstac database image.
+ingest = [
+    "psycopg[binary,pool]>=3.2.4",
+    "pypgstac==0.10.2",
 ]
 load = [
     "pgstacrs>=0.1.1",
