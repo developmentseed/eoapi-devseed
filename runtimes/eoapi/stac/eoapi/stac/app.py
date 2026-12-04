@@ -17,6 +17,7 @@ from stac_fastapi.api.models import (
     create_request_model,
 )
 from stac_fastapi.extensions import (
+    BulkTransactionExtension,
     CollectionSearchExtension,
     CollectionSearchFilterExtension,
     FieldsExtension,
@@ -30,7 +31,6 @@ from stac_fastapi.extensions.fields import FieldsConformanceClasses
 from stac_fastapi.extensions.free_text import FreeTextConformanceClasses
 from stac_fastapi.extensions.query import QueryConformanceClasses
 from stac_fastapi.extensions.sort import SortConformanceClasses
-from stac_fastapi.extensions.third_party import BulkTransactionExtension
 from stac_fastapi.pgstac.db import close_db_connection, connect_to_db
 from stac_fastapi.pgstac.extensions import QueryExtension
 from stac_fastapi.pgstac.transactions import BulkTransactionsClient, TransactionsClient
@@ -109,7 +109,12 @@ search_extensions = [
 # collection_search extensions
 cs_extensions = [
     QueryExtension(conformance_classes=[QueryConformanceClasses.COLLECTIONS]),
-    SortExtension(conformance_classes=[SortConformanceClasses.COLLECTIONS]),
+    SortExtension(
+        conformance_classes=[
+            SortConformanceClasses.COLLECTION_SEARCH_SORT,
+            SortConformanceClasses.COLLECTION_SEARCH_SORTABLES,
+        ]
+    ),
     FieldsExtension(conformance_classes=[FieldsConformanceClasses.COLLECTIONS]),
     CollectionSearchFilterExtension(client=FiltersClient()),
     FreeTextExtension(
@@ -125,7 +130,10 @@ itm_col_extensions = [
         conformance_classes=[QueryConformanceClasses.ITEMS],
     ),
     SortExtension(
-        conformance_classes=[SortConformanceClasses.ITEMS],
+        conformance_classes=[
+            SortConformanceClasses.FEATURES_SORT,
+            SortConformanceClasses.FEATURES_SORTABLES,
+        ],
     ),
     FieldsExtension(conformance_classes=[FieldsConformanceClasses.ITEMS]),
     ItemCollectionFilterExtension(client=FiltersClient()),  # type: ignore
