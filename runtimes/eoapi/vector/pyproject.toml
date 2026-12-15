@@ -19,7 +19,7 @@ classifiers = [
 ]
 dynamic = ["version"]
 dependencies = [
-    "tipg[metrics]==1.6.1",
+    "tipg[metrics]==1.7.0",
     "eoapi.auth-utils>=0.2.0",
     "boto3",
 ]
